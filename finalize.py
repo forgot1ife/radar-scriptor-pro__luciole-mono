@@ -94,6 +94,14 @@ def map_beta(font):
             table.cmap.setdefault(0x03B2, "beta")
 
 
+def map_modifier_apostrophe(font):
+    """ʼ (U+02BC, apostrophe-lettre) manque à Luciole : on lui donne le
+    glyphe de ’, comme le font la plupart des polices."""
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap.setdefault(0x02BC, "quoteright")
+
+
 def set_weight_class(font):
     """La source Bold déclare 600 (demi-gras pour fontconfig)."""
     font["OS/2"].usWeightClass = 700 if "Bold" in config.STYLE else 400
@@ -114,6 +122,7 @@ def main():
     fix_added_empty_glyphs(font)
     map_no_break_spaces(font)
     map_beta(font)
+    map_modifier_apostrophe(font)
     set_weight_class(font)
     set_mono_metadata(font)
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)

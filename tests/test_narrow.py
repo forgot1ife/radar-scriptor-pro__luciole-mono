@@ -31,3 +31,11 @@ def test_zero_narrower_than_O(font):
     glyf = font["glyf"]
     width = lambda n: glyf[n].xMax - glyf[n].xMin
     assert width("zero") <= 0.9 * width("O")
+
+
+def test_zero_slash_clear_of_walls(font):
+    """À mi-hauteur des capitales, le 0 se lit paroi | barre | paroi : en gras,
+    la barre se soudait aux parois et bouchait le zéro (une seule tache)."""
+    from render import ink_runs
+    assert len(ink_runs(DIST, "0", font["glyf"]["H"].yMax // 2)) == 3
+

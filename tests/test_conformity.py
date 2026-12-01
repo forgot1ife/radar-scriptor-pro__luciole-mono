@@ -13,8 +13,9 @@ def test_every_glyph_is_cell_width(font):
 
 
 def test_same_codepoints_as_source(font, source):
-    """Mêmes caractères que la source, plus les espaces insécables ajoutées."""
-    assert set(font.getBestCmap()) - set(source.getBestCmap()) <= {0x00A0, 0x202F, 0x03B2}
+    """Mêmes caractères que la source, plus les ajouts : espaces insécables,
+    β (Bold), ʼ (U+02BC)."""
+    assert set(font.getBestCmap()) - set(source.getBestCmap()) <= {0x00A0, 0x202F, 0x03B2, 0x02BC}
     assert set(source.getBestCmap()) <= set(font.getBestCmap())
 
 

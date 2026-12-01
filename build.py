@@ -34,7 +34,7 @@ def _flagged(glyph):
     return [[(p.x, p.y, p.on_curve) for p in c] for c in glyph.foreground]
 
 
-def fit_wide(glyph, room=None):
+def fit_wide(glyph, room=None, embolden=None):
     """Ramène l'encre d'un glyphe large dans la cellule sans l'amincir.
 
     Les glyphes de config.CONDENSE_EXTEND (fûts verticaux purs, comme m)
@@ -46,7 +46,8 @@ def fit_wide(glyph, room=None):
     - à côté (caron de ď, apostrophe de ŉ) : réduits d'un facteur uniforme,
       leur place est réservée, puis ils sont reposés à au moins SEPARATION
       de la lettre.
-    La lettre seule passe par _fit_body."""
+    La lettre seule passe par _fit_body, qui réépaissit de embolden
+    (config.EMBOLDEN par défaut) × trait × part comprimée."""
     room = room or config.CELL - 2 * config.MARGIN
     width = ink_width(glyph)
     if width <= room:
@@ -63,7 +64,7 @@ def fit_wide(glyph, room=None):
                 c.transform(psMat.compose(psMat.translate(-pivot, -box[3]), psMat.compose(
                     psMat.scale(ks), psMat.translate(pivot, box[3]))))
             body_room -= ks * (box[2] - box[0]) + max(config.SEPARATION, ks * gap)
-        k = _fit_body(glyph, body_room)
+        k = _fit_body(glyph, body_room, embolden)
         layer = glyph.foreground
         for contour in marks:
             contour.transform(psMat.scale(k, 1.0))
@@ -86,7 +87,7 @@ def fit_wide(glyph, room=None):
     glyph.round()
 
 
-def _fit_body(glyph, room):
+def _fit_body(glyph, room, embolden=None):
     """Met la lettre (sans accents) dans room : échelle horizontale k puis
     épaississement de EMBOLDEN·trait·(1 − k), où trait est l'épaisseur propre
     au glyphe (mesurée), sans réduire l'espace intérieur médian sous MIN_GAP
@@ -98,7 +99,8 @@ def _fit_body(glyph, room):
         return 1.0
     min_gap = config.MIN_GAP * STEM
     gap = median_gap(_flagged(glyph), q=config.GAP_PERCENTILE)
-    own = config.EMBOLDEN * (median_stem(_flagged(glyph)) or STEM)
+    factor = config.EMBOLDEN if embolden is None else embolden
+    own = factor * (median_stem(_flagged(glyph)) or STEM)
     if own >= width / 2:                 # forme pleine (tiret, pavé)
         k, delta = room / width, 0
     else:
@@ -327,6 +329,7 @@ def main():
     font = fontforge.open(config.SOURCE)
     narrow.slashed_zero(font)
     symbols.redesign_percents(font, STEM, config.CELL)
+    symbols.straight_quotes(font, STEM, config.CELL)
     redesigns = {"dotlessi": narrow.redesign_i, "dotlessj": narrow.redesign_j,
                  "l": narrow.redesign_l, "r": narrow.redesign_r}
     originals = {b: [c.dup() for c in font[b].foreground] for b in redesigns}
@@ -346,7 +349,8 @@ def main():
             glyph.width = 0
             continue
         if glyph.glyphname == "zero" or glyph.glyphname.startswith("zero."):
-            fit_wide(glyph, room=round(config.ZERO_INK * (config.CELL - 2 * config.MARGIN)))
+            fit_wide(glyph, room=round(config.ZERO_INK * (config.CELL - 2 * config.MARGIN)),
+                     embolden=config.ZERO_EMBOLDEN)
             center(glyph)
             continue
         if glyph.glyphname == "I" and config.I_INK < 1:
@@ -359,6 +363,7 @@ def main():
         if kind == "wide" or ink_width(glyph) > config.CELL - 2 * config.MARGIN:
             fit_wide(glyph)
         center(glyph)
+    symbols.raise_brackets(font, GEOMETRY["cap"])
     os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
     font.generate(os.path.join(HERE, config.STAGE1), flags=("opentype",))
     font.close()

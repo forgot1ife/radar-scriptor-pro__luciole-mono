@@ -20,7 +20,16 @@ except ImportError:          # hors FontForge (tests)
     embolden = None
 from lib.scanline import min_distance
 
-REDESIGNED = ("percent", "perthousand")
+REDESIGNED = ("percent", "perthousand", "quotesingle", "quotedbl")
+# Signes de groupement, recentrés sur la mi-hauteur des capitales (comme les
+# variantes .cap de Luciole, que les terminaux n'activent pas) : ils
+# descendaient de 224 sous la ligne de base mais ne dépassaient les
+# capitales que de 28, et paraissaient tombés.
+RAISED = ("parenleft", "parenright", "bracketleft", "bracketright",
+          "braceleft", "braceright", "bar", "brokenbar", "verticalbar",
+          "parendblleft", "parendblright",
+          "whitesquarebracketleft", "whitesquarebracketright")
+QUOTE_TAPER = 0.6         # largeur du bas d'un guillemet droit (× largeur du haut = fût)
 RING_STROKE = 1.0         # épaisseur visée des anneaux, en fraction du fût
 BAR_EMBOLDEN = 0.125     # épaississement de la barre oblique (× fût : 14 en Regular)
 COUNTER_PER_STEM = 0.6    # contreforme minimale réduite par unité de fût au-delà de 112
@@ -129,3 +138,35 @@ def redesign_percents(font, stem, cell):
         glyph.correctDirection()
         glyph.round()
         glyph.width = cell
+
+
+def straight_quotes(font, stem, cell):
+    """' et " : traits verticaux effilés vers le bas (fût en haut, QUOTE_TAPER
+    fût en bas), à la hauteur des guillemets de Luciole. Ceux de Luciole sont
+    les coins inclinés de ’ et ”, qu'on ne distinguait pas dans du code.
+    Les deux traits de " sont écartés d'un fût."""
+    bottom = round(QUOTE_TAPER * stem)
+    for name, centers in (("quotesingle", [cell / 2]),
+                          ("quotedbl", [cell / 2 - stem, cell / 2 + stem])):
+        glyph = font[name]
+        _, y0, _, y1 = glyph.boundingBox()
+        pen = glyph.glyphPen()
+        for c in centers:
+            pen.moveTo((round(c - bottom / 2), y0))
+            pen.lineTo((round(c - stem / 2), y1))
+            pen.lineTo((round(c + stem / 2), y1))
+            pen.lineTo((round(c + bottom / 2), y0))
+            pen.closePath()
+        pen = None
+        glyph.correctDirection()
+        glyph.width = cell
+
+
+def raise_brackets(font, cap):
+    """Centre chaque signe de RAISED sur cap / 2, sans changer sa longueur."""
+    for name in RAISED:
+        if name not in font:
+            continue
+        glyph = font[name]
+        _, y0, _, y1 = glyph.boundingBox()
+        glyph.transform(psMat.translate(0, round(cap / 2 - (y0 + y1) / 2)))

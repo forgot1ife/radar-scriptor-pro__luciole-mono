@@ -32,11 +32,14 @@ EMBOLDEN = 1.0                   # part de l'amincissement horizontal compensée
 MIN_GAP = 0.2                    # espace intérieur minimal après épaississement (× fût)
 MIN_CONDENSE = 0.3               # en dessous, condenseExtend écrase les contreformes
 ZERO_INK = 0.86                  # largeur d'encre des zéros (× place), plus étroits que O
+ZERO_EMBOLDEN = EMBOLDEN         # réépaississement des zéros comprimés (remplace EMBOLDEN)
 I_INK = 1.0                      # largeur d'encre de I (× place)
 
 # Réglages propres à une graisse : en gras, I et 0 remplissent la cellule
 # comme 1 et O ; on les resserre pour garder les différences de silhouette.
-STYLE_OVERRIDES = {"Bold": {"ZERO_INK": 0.83, "I_INK": 0.8}}
+# Le 0 gras, comprimé puis réépaissi en plein, avait une barre soudée aux
+# parois (zéro bouché à mi-hauteur) : on le réépaissit deux fois moins.
+STYLE_OVERRIDES = {"Bold": {"ZERO_INK": 0.83, "I_INK": 0.8, "ZERO_EMBOLDEN": 0.5}}
 GAP_PERCENTILE = 0.75            # espace intérieur pris en compte (formes en coin : w, v)
 VISIBLE_GAP = 17                 # espace blanc encore visible (unités)
 SEPARATION = 25                  # blanc minimal entre deux morceaux d'encre (points, chevrons)
