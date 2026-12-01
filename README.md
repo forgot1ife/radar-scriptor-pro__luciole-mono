@@ -29,6 +29,7 @@ Luciole Mono (Regular, Bold, Italic and Bold Italic) is a **derivative work** of
 - wide glyphs (`m`, `w`, `M`, `W`, `@`…) are compressed, then thickened horizontally to restore their stroke weight, without ever closing their inner spaces. In Regular, the stems of `m` are kept as they are (`condenseExtend`);
 - `i`, `j` and `l` are redrawn with serifs (and a curved tail for `l`) to fill the cell and avoid confusion; `r` has no serif, but a longer arm and a deeper notch where the arm leaves the stem;
 - accented letters built on these bases are rebuilt;
+- optical spacing: straight capitals (`H N D G`…) and `m` leave more room on their sides, `s t f c z a` are widened (stems kept), and letters with a stem on one side only are shifted (`b p k L` to the right, `d q t J` to the left) so the gaps between letters look even;
 - `%` and `‰` are redrawn: their rings are smaller but stay round, on either side of the slash;
 - Luciole's slashed zero (`zero.slash`) becomes the default `0`, narrower than `O`;
 - the bold is a **semi-bold** made from Luciole Regular (`make_source.py`): every stroke is thickened by 44 units (stems of 156, between Regular's 112 and Luciole Bold's 200), each accent separately so it keeps its distance from the letter. Luciole Bold filled the cell too much (closed `0`, cramped `m M W`); the semi-bold also has every character of the Regular;

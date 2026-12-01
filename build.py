@@ -4,6 +4,7 @@ Lancer avec : fontforge -script build.py
 """
 import os
 import sys
+import unicodedata
 
 import fontforge
 import psMat
@@ -244,13 +245,50 @@ def _condense_counters(glyph, room, width):
     return True
 
 
-def center(glyph):
-    """Centre l'encre dans la cellule et fixe la largeur."""
+def base_letter(glyph):
+    """Lettre de base Unicode (é → e, Ç → C), ou None."""
+    if glyph.unicode <= 0:
+        return None
+    return unicodedata.normalize("NFD", chr(glyph.unicode))[0]
+
+
+def margin_for(base):
+    """Approche minimale : CAP_MARGIN pour les capitales latines, BASE_MARGIN
+    pour quelques minuscules (m), MARGIN sinon."""
+    if base in config.BASE_MARGIN:
+        return config.BASE_MARGIN[base]
+    if (base and unicodedata.category(base) == "Lu" and base not in config.CAP_EXEMPT
+            and unicodedata.name(base, "").startswith("LATIN")):
+        return config.CAP_MARGIN
+    return config.MARGIN
+
+
+def widen(glyph, base):
+    """Élargit une lettre étroite de WIDEN jusqu'à sa largeur d'encre visée,
+    par condenseExtend (contreformes élargies, fûts conservés)."""
+    target = config.WIDEN.get(base)
+    width = ink_width(glyph)
+    if not target or width >= target:
+        return
+    # les fûts ne s'élargissant pas, un premier essai donne la part qui
+    # s'étire ; le second vise la largeur exacte
+    saved = glyph.foreground.dup()
+    f0 = target / width
+    glyph.condenseExtend(f0, 0)
+    stretch = (ink_width(glyph) - width) / (f0 - 1)
+    glyph.foreground = saved
+    glyph.condenseExtend(1 + (target - width) / stretch, 0)
+    glyph.round()
+
+
+def center(glyph, share=0.5):
+    """Place l'encre dans la cellule (share = part du blanc à gauche, 0,5 =
+    centré) et fixe la largeur."""
     if glyph.foreground.isEmpty():
         glyph.width = config.CELL
         return
     xmin, _, xmax, _ = glyph.boundingBox()
-    dx = round((config.CELL - (xmax - xmin)) / 2 - xmin)
+    dx = round((config.CELL - (xmax - xmin)) * share - xmin)
     glyph.transform(psMat.translate(dx, 0))
     glyph.width = config.CELL
 
@@ -359,10 +397,13 @@ def main():
                 fit_wide(glyph, room=room)
             center(glyph)
             continue
+        base = base_letter(glyph)
+        widen(glyph, base)
+        margin = margin_for(base)
         kind = classify(glyph.width, config.CELL, config.NEAR_TOLERANCE)
-        if kind == "wide" or ink_width(glyph) > config.CELL - 2 * config.MARGIN:
-            fit_wide(glyph)
-        center(glyph)
+        if kind == "wide" or ink_width(glyph) > config.CELL - 2 * margin:
+            fit_wide(glyph, room=config.CELL - 2 * margin)
+        center(glyph, config.OPTICAL.get(base, 0.5))
     symbols.raise_brackets(font, GEOMETRY["cap"])
     os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
     font.generate(os.path.join(HERE, config.STAGE1), flags=("opentype",))

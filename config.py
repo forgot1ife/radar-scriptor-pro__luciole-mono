@@ -31,6 +31,24 @@ NARROW_REDESIGN = ["i", "j", "l", "r", "dotlessi", "dotlessj"]
 # R_NOTCH × fût (presque absente en gras)
 R_ARM_END = 540
 R_NOTCH = 0.4
+# Chasse optique (retours HN : « no t », « sum », GH, MN, CD). Mesuré contre
+# Atkinson Hyperlegible Mono, JetBrains Mono et IBM Plex Mono.
+# - capitales larges et m : ils remplissaient la cellule (blanc de 5 % de
+#   chaque côté, 10 à 15 % ailleurs) et se touchaient presque. Gardent MARGIN :
+#   les capitales obliques (A V W X Y), les ligatures, et O Q (un côté rond
+#   paraît plus loin ; O doit rester plus large que 0)
+CAP_MARGIN = 60
+CAP_EXEMPT = "AVWXYÆŒOQ"
+BASE_MARGIN = {"m": 55, "M": 38}   # M : en gras, ses encoches étroites l'empêchent de s'épaissir
+# - lettres étroites, élargies (fûts conservés) jusqu'à cette largeur d'encre :
+#   20 % de blanc de chaque côté de s et t, contre 11 à 16 % ailleurs
+WIDEN = {"s": 430, "t": 420, "f": 430, "c": 440, "z": 430, "a": 450}
+# - part du blanc mise à gauche (0,5 = centré) : le côté d'un fût droit
+#   paraît plus proche de la lettre voisine que celui d'une panse ou d'une
+#   branche ouverte (moyenne des trois polices de référence, adoucie)
+OPTICAL = {"b": 0.57, "p": 0.57, "k": 0.68, "d": 0.43, "q": 0.43,
+           "t": 0.42, "B": 0.58, "D": 0.55, "E": 0.56, "F": 0.57, "K": 0.68,
+           "L": 0.68, "P": 0.62, "R": 0.62, "J": 0.36}
 STAGE1 = f"build/stage1-{STYLE}.ttf"
 CONDENSE_EXTEND = ["m"]          # glyphes à fûts verticaux purs
 EMBOLDEN = 1.0                   # part de l'amincissement horizontal compensée

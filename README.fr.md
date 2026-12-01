@@ -29,6 +29,7 @@ Luciole Mono (Regular, Bold, Italic et Bold Italic) est une **œuvre dérivée**
 - les glyphes larges (`m`, `w`, `M`, `W`, `@`…) sont compressés, puis épaissis horizontalement pour retrouver l'épaisseur de leurs traits, sans jamais refermer leurs espaces intérieurs. Dans le Regular, les fûts de `m` sont conservés tels quels (`condenseExtend`) ;
 - `i`, `j` et `l` sont redessinés avec des empattements (et une queue courbe pour `l`) pour occuper la cellule et éviter les confusions ; `r` reste sans empattement, avec un bras allongé et une encoche plus creusée au départ du bras ;
 - les lettres accentuées sur ces bases sont reconstruites ;
+- chasse optique : les capitales droites (`H N D G`…) et `m` laissent plus de blanc sur les côtés, `s t f c z a` sont élargis (fûts conservés), et les lettres à fût d'un seul côté sont décalées (`b p k L` vers la droite, `d q t J` vers la gauche) pour que les blancs paraissent égaux entre lettres ;
 - `%` et `‰` sont redessinés : leurs anneaux sont réduits mais restent ronds, placés de part et d'autre de la barre oblique ;
 - le zéro barré de Luciole (`zero.slash`) devient le `0` par défaut, plus étroit que `O` ;
 - le gras est un **demi-gras** fabriqué à partir de Luciole Regular (`make_source.py`) : chaque trait est épaissi de 44 unités (fûts de 156, entre Regular 112 et Luciole Bold 200), chaque accent à part pour garder son écart à la lettre. Luciole Bold remplissait trop la cellule (creux du `0` bouché, `m M W` tassés) ; le demi-gras a aussi tous les caractères du Regular ;
