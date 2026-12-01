@@ -39,3 +39,37 @@ def test_zero_slash_clear_of_walls(font):
     from render import ink_runs
     assert len(ink_runs(DIST, "0", font["glyf"]["H"].yMax // 2)) == 3
 
+
+
+def _r_points(ttfont):
+    from lib.accents import glyph_contours
+    return [p for c in glyph_contours(ttfont, "r") for p in c]
+
+
+def _r_notch_depth(ttfont):
+    """Profondeur de l'encoche : du haut du fût au point où le haut du bras
+    quitte le bord droit du fût."""
+    pts = _r_points(ttfont)
+    right = max(x for x, y in pts if y == 0)          # bas droit du fût
+    top = max(y for x, y in pts if x == right)
+    return top - max(y for x, y in pts if abs(x - right) <= 8 and y < top - 1)
+
+
+def test_r_has_no_foot(font, source):
+    """r sans empattement : au pied, l'encre a la largeur du fût (le pied
+    rendait la lettre lourde en bas, retour Hacker News)."""
+    from lib.geometry import measure
+    xs = [x for x, y in _r_points(font) if y == 0]
+    assert abs((max(xs) - min(xs)) - measure(source)["stem"]) <= 2
+
+
+def test_r_arm_reaches_right(font):
+    """Le bras est allongé jusqu'à config.R_ARM_END : il ne paraît plus coupé."""
+    assert abs(max(x for x, _ in _r_points(font)) - config.R_ARM_END) <= 2
+
+
+def test_r_notch_deepened(font, source):
+    """Encoche creusée de config.R_NOTCH × fût par rapport à Luciole."""
+    from lib.geometry import measure
+    expected = _r_notch_depth(source) + config.R_NOTCH * measure(source)["stem"]
+    assert abs(_r_notch_depth(font) - expected) <= 2

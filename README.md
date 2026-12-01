@@ -27,7 +27,7 @@ Luciole Mono (Regular, Bold, Italic and Bold Italic) is a **derivative work** of
 
 - every glyph is 620 units wide (1000 units per em);
 - wide glyphs (`m`, `w`, `M`, `W`, `@`…) are compressed, then thickened horizontally to restore their stroke weight, without ever closing their inner spaces. In Regular, the stems of `m` are kept as they are (`condenseExtend`);
-- `i`, `j`, `l` and `r` are redrawn with serifs (and a curved tail for `l`) to fill the cell and avoid confusion;
+- `i`, `j` and `l` are redrawn with serifs (and a curved tail for `l`) to fill the cell and avoid confusion; `r` has no serif, but a longer arm and a deeper notch where the arm leaves the stem;
 - accented letters built on these bases are rebuilt;
 - `%` and `‰` are redrawn: their rings are smaller but stay round, on either side of the slash;
 - Luciole's slashed zero (`zero.slash`) becomes the default `0`, narrower than `O`;

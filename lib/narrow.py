@@ -6,11 +6,13 @@ fût, dont dépend la reconstruction des lettres accentuées."""
 import fontforge
 import psMat
 
+import config
+
 SERIF = 124       # longueur de l'empattement d'attaque au-delà du fût
 FOOT = 144        # débord du pied de i de chaque côté du fût
 J_CENTER = 396    # centre du fût de ȷ (crochet élargi à gauche)
 L_CENTER = 270    # centre du fût de l (queue à droite)
-R_CENTER = 230    # centre du fût de r (bras à droite)
+R_CENTER = 250    # centre du fût de r (bras à droite)
 
 
 def old_stem_center(g):
@@ -104,11 +106,23 @@ def redesign_j(font, g, cell):
 
 
 def redesign_r(font, g, cell):
-    """r : décalé, pied horizontal sous le fût (plus long côté bras)."""
-    stem = g["stem"]
+    """r sans empattement : fût décalé, haut du bras raccordé plus bas sur le
+    fût (encoche creusée de R_NOTCH × fût), bras allongé jusqu'à R_ARM_END."""
+    stem, xh = g["stem"], g["xh"]
     glyph = font["r"]
     glyph.transform(psMat.translate(R_CENTER - stem / 2 - g["stem_left"], 0))
-    add_serif(glyph, R_CENTER - (stem // 2 + 84), R_CENTER + (stem // 2 + 104), 0, g["bar"])
+    right = R_CENTER + stem / 2
+    xmax = glyph.boundingBox()[2]
+    layer = glyph.foreground
+    for contour in layer:
+        for p in contour:
+            # encoche : points du bord droit du fût sous le haut du bras
+            if abs(p.x - right) <= 8 and xh - stem < p.y < xh - 1:
+                p.y -= config.R_NOTCH * stem
+            # bras : tout ce qui dépasse du fût est étiré vers la droite
+            if p.x > right + 4:
+                p.x = right + 4 + (p.x - right - 4) * (config.R_ARM_END - right - 4) / (xmax - right - 4)
+    glyph.foreground = layer
     _finish(glyph, cell)
     return R_CENTER
 

@@ -26,6 +26,11 @@ ZERO_WIDTH = ("NULL", ".null")
 # Redessinés en coordonnées de cellule par lib/narrow.py (pas de recentrage).
 # I, 1, f, t : le dessin de Luciole les distingue déjà, gardés tels quels.
 NARROW_REDESIGN = ["i", "j", "l", "r", "dotlessi", "dotlessj"]
+# r sans empattement (son pied le rendait lourd en bas) : bras allongé jusqu'à
+# R_ARM_END (il paraissait coupé), encoche du haut du bras creusée de
+# R_NOTCH × fût (presque absente en gras)
+R_ARM_END = 540
+R_NOTCH = 0.4
 STAGE1 = f"build/stage1-{STYLE}.ttf"
 CONDENSE_EXTEND = ["m"]          # glyphes à fûts verticaux purs
 EMBOLDEN = 1.0                   # part de l'amincissement horizontal compensée
