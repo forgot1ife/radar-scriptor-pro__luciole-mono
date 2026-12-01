@@ -96,6 +96,11 @@ p, ol, ul { max-width: var(--measure); }
 .pairs li { white-space: pre; }
 .pairs-note { color: var(--muted); }
 
+/* Image de comparaison */
+figure { margin: 1.25rem 0 0.5rem; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }
+figcaption { color: var(--muted); font-size: 1rem; margin-top: 0.5rem; max-width: var(--measure); }
+
 /* Téléchargements : une ligne par fichier, dans le style qu'il contient */
 .files { list-style: none; padding: 0; margin: 1rem 0; border-top: 1px solid var(--rule); }
 .files li { border-bottom: 1px solid var(--rule); }

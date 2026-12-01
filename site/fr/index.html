@@ -45,9 +45,17 @@ Il1| O0o '`"&nbsp;;:., «&nbsp;Ça marche&nbsp;!&nbsp;» Où êtes-vous&nbsp;?</
     <li>I l 1 |</li>
     <li>0 O o</li>
     <li>' ` "</li>
-    <li>; : , .</li>
+    <li>;&nbsp;: , .</li>
   </ul>
-  <p class="pairs-note">Le zéro est barré et plus étroit que le O&nbsp;; <code>i</code>, <code>j</code>, <code>l</code> et <code>r</code> sont redessinés avec des empattements pour occuper leur case.</p>
+  <p class="pairs-note">Le zéro est barré et plus étroit que le O&nbsp;; <code>i</code>, <code>j</code> et <code>l</code> sont redessinés avec des empattements pour occuper leur case&nbsp;; <code>r</code> reste sans empattement, avec un bras allongé.</p>
+
+  <h2>Pourquoi Luciole Mono</h2>
+  <p>Luciole est ma police d'interface au quotidien, et elle n'existait pas à chasse fixe&nbsp;: le terminal et l'éditeur de code étaient les seuls endroits où elle me manquait. Luciole Mono y apporte les mêmes formes de lettres, chaque caractère sur une grille fixe.</p>
+  <p>Atkinson Hyperlegible Mono existe déjà et elle est excellente. Luciole Mono s'adresse à qui préfère les formes de Luciole, ou l'utilise déjà ailleurs et veut les retrouver dans le code. Comme Luciole, elle couvre un large éventail de lettres latines accentuées (682 caractères), ce qui compte pour écrire en français ou dans d'autres langues européennes.</p>
+  <figure>
+    <img src="../img/compare.png" width="1200" height="366" alt="La même ligne de code en Luciole Mono, Atkinson Hyperlegible Mono et DejaVu Sans Mono à 15 pixels. Luciole Mono est plus grande et plus noire ; ses I, l et 1 ont des formes nettement différentes.">
+    <figcaption>La même ligne de code à 15 px (11 pt), rendue comme sur un bureau Linux, agrandie deux fois.</figcaption>
+  </figure>
 
   <h2>Télécharger</h2>
   <ul class="files">
@@ -64,8 +72,12 @@ Il1| O0o '`"&nbsp;;:., «&nbsp;Ça marche&nbsp;!&nbsp;» Où êtes-vous&nbsp;?</
     <li>Choisissez «&nbsp;Luciole Mono&nbsp;» dans les réglages du terminal ou de l'éditeur, puis redémarrez-le.</li>
   </ol>
 
+  <h2>Comment elle est faite</h2>
+  <p>Luciole Mono n'est pas dessinée à la main. Des scripts Python, avec FontForge et fontTools, transforment les fichiers Luciole d'origine&nbsp;: ils compriment les lettres larges puis les réépaississent, redessinent les lettres étroites, reconstruisent les lettres accentuées et tirent le gras du Regular. Environ 1&nbsp;500 tests automatiques vérifient chaque caractère&nbsp;: aucun creux bouché, aucun accent collé à sa lettre, aucune lettre accentuée plus maigre que sa base. Les scripts et les tests ont été écrits avec l'aide d'un assistant de programmation à base d'IA (Claude), et les résultats contrôlés sur des planches de rendu.</p>
+  <p>Cette méthode a ses limites&nbsp;: en gras, quelques caractères larges ou rares (<code>w</code>, <code>%</code>, fractions) sont plus légers ou plus serrés que leurs voisins. Ils sont listés dans le <a href="https://github.com/scriptor-pro/luciole-mono/blob/main/README.fr.md#limites-connues">README</a>.</p>
+
   <h2>À propos</h2>
-  <p>Luciole a été conçue pour les personnes malvoyantes par Laurent Bourcellier et Jonathan Perez, au Centre Technique Régional pour la Déficience Visuelle (<a href="https://typographies.fr">typographies.fr</a>). Luciole Mono reprend son dessin sur une grille de 620 unités : les lettres larges sont comprimées puis réépaissies, les lettres étroites redessinées, et le gras est un demi-gras plus léger pour que les creux des lettres restent ouverts.</p>
+  <p>Luciole a été conçue pour les personnes malvoyantes par Laurent Bourcellier et Jonathan Perez, au Centre Technique Régional pour la Déficience Visuelle (<a href="https://typographies.fr">typographies.fr</a>). Luciole Mono reprend son dessin sur une grille de 620 unités&nbsp;; son gras est un demi-gras plus léger, pour que les creux des lettres restent ouverts.</p>
   <p>Luciole Mono est une <strong>version dérivée de Luciole</strong>. C'est un projet indépendant, ni réalisé ni approuvé par les auteurs de Luciole. Les limites connues et la liste complète des modifications sont dans le <a href="https://github.com/scriptor-pro/luciole-mono/blob/main/README.fr.md">README</a>.</p>
 </main>
 

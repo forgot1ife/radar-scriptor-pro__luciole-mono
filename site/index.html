@@ -47,7 +47,15 @@ Il1| O0o '`" ;:., « Ça marche ! »</textarea>
     <li>' ` "</li>
     <li>; : , .</li>
   </ul>
-  <p class="pairs-note">The zero is slashed and narrower than the O; <code>i</code>, <code>j</code>, <code>l</code> and <code>r</code> are redrawn with serifs to fill their cell.</p>
+  <p class="pairs-note">The zero is slashed and narrower than the O; <code>i</code>, <code>j</code> and <code>l</code> are redrawn with serifs to fill their cell; <code>r</code> has no serif, but a longer arm.</p>
+
+  <h2>Why Luciole Mono</h2>
+  <p>Luciole is my everyday interface font, and it had no monospaced version: my terminal and code editor were the only places where it was missing. Luciole Mono brings the same letterforms there, with every character on a fixed grid.</p>
+  <p>Atkinson Hyperlegible Mono already exists and is excellent. Luciole Mono is for people who prefer Luciole's letterforms, or who already use Luciole elsewhere and want the same shapes in code. Like Luciole, it covers a wide range of accented Latin letters (682 characters), which matters when writing French or other European languages.</p>
+  <figure>
+    <img src="img/compare.png" width="1200" height="366" alt="The same line of code in Luciole Mono, Atkinson Hyperlegible Mono and DejaVu Sans Mono at 15 pixels. Luciole Mono is larger and darker; its I, l and 1 have clearly different shapes.">
+    <figcaption>The same line of code at 15 px (11 pt), as rendered on a Linux desktop, enlarged twice.</figcaption>
+  </figure>
 
   <h2>Download</h2>
   <ul class="files">
@@ -64,8 +72,12 @@ Il1| O0o '`" ;:., « Ça marche ! »</textarea>
     <li>Choose “Luciole Mono” in your terminal or editor settings, then restart it.</li>
   </ol>
 
+  <h2>How it is made</h2>
+  <p>Luciole Mono is not drawn by hand. Python scripts using FontForge and fontTools transform the original Luciole files: they compress wide letters and thicken them back, redraw narrow letters, rebuild accented letters, and derive the bold from the regular. About 1,500 automated tests check every character: no closed counters, no accent touching its letter, no accented letter lighter than its base. The scripts and tests were written with the help of an AI coding assistant (Claude), and the results were checked on rendered proof sheets.</p>
+  <p>This approach has limits: a few wide or rare characters (<code>w</code>, <code>%</code>, fractions) are lighter or tighter than their neighbours in bold. They are listed in the <a href="https://github.com/scriptor-pro/luciole-mono#known-limitations">README</a>.</p>
+
   <h2>About</h2>
-  <p>Luciole was designed for visually impaired readers by Laurent Bourcellier and Jonathan Perez, at the Centre Technique Régional pour la Déficience Visuelle (<a href="https://typographies.fr">typographies.fr</a>). Luciole Mono keeps its design and fits it to a 620-unit grid: wide letters are compressed then thickened back, narrow letters are redrawn, and the bold is a lighter semi-bold so that counters stay open.</p>
+  <p>Luciole was designed for visually impaired readers by Laurent Bourcellier and Jonathan Perez, at the Centre Technique Régional pour la Déficience Visuelle (<a href="https://typographies.fr">typographies.fr</a>). Luciole Mono keeps its design and fits it to a 620-unit grid; its bold is a lighter semi-bold so that counters stay open.</p>
   <p>Luciole Mono is a <strong>derivative of Luciole</strong>. It is an independent project, neither made nor endorsed by the authors of Luciole. Known limitations and the full list of changes are in the <a href="https://github.com/scriptor-pro/luciole-mono#readme">README</a>.</p>
 </main>
 
