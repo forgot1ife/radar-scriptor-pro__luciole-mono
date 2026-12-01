@@ -61,3 +61,12 @@ def test_modifier_apostrophe_mapped(font):
     """ʼ (U+02BC, apostrophe-lettre), absent de Luciole, partait vers une
     police de secours : il prend le dessin de ’, comme c'est l'usage."""
     assert font.getBestCmap().get(0x02BC) == "quoteright"
+
+
+@pytest.mark.parametrize("ch", "çÇşŞ")
+def test_cedilla_attached_and_long(font, ch):
+    """Cédille soudée (comme dans Luciole), mais descendue jusqu'à
+    CEDILLA_DEPTH : courte (−179), elle se confondait avec la lettre."""
+    contours = glyph_contours(font, font.getBestCmap()[ord(ch)])
+    assert len(contours) == 1
+    assert abs(_bounds(contours)[1] - config.CEDILLA_DEPTH) <= 2

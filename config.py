@@ -14,7 +14,13 @@ ORIGINAL = {s: f"{LUCIOLE_DIR}/Luciole_{SOURCE_FILE.get(s, s)}.ttf"
 # Luciole d'origine, épaississement des traits). Le gras de Luciole Mono est
 # un demi-gras : Luciole Bold (fûts 200) remplissait trop la cellule de 620
 # (0 bouché, m M W tassés) ; Regular + 44 donne des fûts de 156.
+# Le Regular est aminci de REGULAR_DELTA (retours HN : « le Regular ressemble
+# à du gras ») : fût / chasse de 0,18 contre 0,13 à 0,15 dans Atkinson
+# Hyperlegible Mono, JetBrains Mono, IBM Plex Mono.
+REGULAR_DELTA = int(os.environ.get("LUCIOLE_REGULAR_DELTA", -16))
 DERIVED = {"Bold": ("Regular", 44)}
+if REGULAR_DELTA:
+    DERIVED["Regular"] = ("Regular", REGULAR_DELTA)
 SOURCE = (os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", f"source-{STYLE}.ttf")
           if STYLE in DERIVED else ORIGINAL.get(STYLE))
 CELL = 620
@@ -49,6 +55,10 @@ WIDEN = {"s": 430, "t": 420, "f": 430, "c": 440, "z": 430, "a": 450}
 OPTICAL = {"b": 0.57, "p": 0.57, "k": 0.68, "d": 0.43, "q": 0.43,
            "t": 0.42, "B": 0.58, "D": 0.55, "E": 0.56, "F": 0.57, "K": 0.68,
            "L": 0.68, "P": 0.62, "R": 0.62, "J": 0.36}
+# Ç ç Ş ş : cédille de Luciole, soudée, allongée jusqu'à CEDILLA_DEPTH (−179
+# d'origine : courte et presque horizontale, elle se confondait avec le bas
+# de la lettre en petite taille)
+CEDILLA_DEPTH = int(os.environ.get("LUCIOLE_CEDILLA_DEPTH", -235))
 STAGE1 = f"build/stage1-{STYLE}.ttf"
 CONDENSE_EXTEND = ["m"]          # glyphes à fûts verticaux purs
 EMBOLDEN = 1.0                   # part de l'amincissement horizontal compensée

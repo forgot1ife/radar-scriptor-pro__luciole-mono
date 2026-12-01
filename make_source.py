@@ -1,8 +1,10 @@
 """Étape 0 (FontForge) : fabrique la source des graisses de config.DERIVED.
 
 Le gras de Luciole Mono est un demi-gras : Luciole Regular dont chaque trait
-est épaissi de DELTA (fûts 112 → 156). Chaque morceau d'encre (la lettre,
-chaque accent) est épaissi à part puis ramené à sa propre hauteur : l'écart
+est épaissi de DELTA (fûts 112 → 156). Le Regular est Luciole Regular
+aminci (DELTA < 0) : ses fûts de 112, pensés pour une police
+proportionnelle, paraissaient gras dans une cellule de 620. Chaque morceau
+d'encre (la lettre, chaque accent) est traité à part puis ramené à sa propre hauteur : l'écart
 entre accent et lettre reste celui de Luciole, et la lettre de í reste
 identique à ı (l'accent peut alors être reconstruit sur le i redessiné).
 Les chasses s'élargissent de DELTA ; build.py les ramène ensuite à la
@@ -33,7 +35,8 @@ def _layer(contours, quadratic):
 
 
 def thicken(glyph, delta):
-    """Épaissit chaque morceau d'encre de delta (delta/2 de chaque côté),
+    """Épaissit chaque morceau d'encre de delta (delta/2 de chaque côté ;
+    delta < 0 : amincit, par changeWeight de FontForge),
     garde la hauteur de chacun, décale de delta/2 et élargit la chasse de
     delta (approches inchangées)."""
     if glyph.foreground.isEmpty():
@@ -47,10 +50,20 @@ def thicken(glyph, delta):
         part = _layer([contours[i].dup() for i in group], quadratic)
         _, y0, _, y1 = part.boundingBox()
         glyph.foreground = part
-        glyph.stroke("circular", delta, "butt", "miter")
-        for c in part:
-            glyph.foreground += c
+        if delta > 0:
+            glyph.stroke("circular", delta, "butt", "miter")
+            for c in part:
+                glyph.foreground += c
+        else:                        # amincissement (Regular)
+            glyph.changeWeight(delta, "auto", 0, 0, "squish")
         glyph.removeOverlap()
+        if delta < 0:
+            # changeWeight laisse parfois des éclats plus fins que delta
+            # (sous Ş) : aucun trait réel n'est si mince
+            kept = [c for c in glyph.foreground
+                    if min(c.boundingBox()[2] - c.boundingBox()[0],
+                           c.boundingBox()[3] - c.boundingBox()[1]) >= -delta]
+            glyph.foreground = _layer(kept, quadratic)
         _, ny0, _, ny1 = glyph.boundingBox()
         sy = (y1 - y0) / (ny1 - ny0)
         glyph.transform(psMat.compose(psMat.translate(delta / 2, -ny0),

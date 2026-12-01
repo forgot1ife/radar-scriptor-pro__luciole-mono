@@ -33,3 +33,15 @@ def test_derived_accented_contain_their_base(ch, base):
     src = TTFont(config.SOURCE)
     name = src.getBestCmap()[ord(ch)]
     assert split_accent(glyph_contours(src, name), glyph_contours(src, base))[1] is not None
+
+
+def test_derived_source_has_no_slivers():
+    """Source amincie : pas d'éclat plus fin que 12 unités (changeWeight en
+    laissait sous Ş). Le gras, épaissi, a des contreformes resserrées (€)."""
+    if config.DERIVED[config.STYLE][1] > 0:
+        pytest.skip("source épaissie")
+    src = TTFont(config.SOURCE)
+    slivers = [n for n in src.getGlyphOrder() for c in glyph_contours(src, n)
+               if min(max(x for x, _ in c) - min(x for x, _ in c),
+                      max(y for _, y in c) - min(y for _, y in c)) < 12]
+    assert slivers == []

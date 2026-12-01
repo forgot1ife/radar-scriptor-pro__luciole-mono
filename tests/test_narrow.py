@@ -7,8 +7,11 @@ from render import render
 
 @pytest.mark.parametrize("ch", list("iljrftI1"))
 def test_narrow_letters_fill_cell(font, ch):
+    """Les lettres étroites occupent plus de 55 % de la cellule (moins ce
+    qu'un Regular aminci perd sur ses traits)."""
     g = font["glyf"][font.getBestCmap()[ord(ch)]]
-    assert g.xMax - g.xMin >= 0.55 * config.CELL
+    thinned = -min(config.DERIVED.get(config.STYLE, ("", 0))[1], 0)
+    assert g.xMax - g.xMin >= 0.55 * config.CELL - thinned
 
 
 @pytest.mark.parametrize("a,b", [("l", "1"), ("l", "I"), ("I", "1"), ("l", "|"),

@@ -365,6 +365,7 @@ def rebuild_accented(font, originals, centers):
 
 def main():
     font = fontforge.open(config.SOURCE)
+    symbols.lengthen_cedillas(font, config.CEDILLA_DEPTH)
     narrow.slashed_zero(font)
     symbols.redesign_percents(font, STEM, config.CELL)
     symbols.straight_quotes(font, STEM, config.CELL)

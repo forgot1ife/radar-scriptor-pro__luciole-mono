@@ -29,6 +29,8 @@ RAISED = ("parenleft", "parenright", "bracketleft", "bracketright",
           "braceleft", "braceright", "bar", "brokenbar", "verticalbar",
           "parendblleft", "parendblright",
           "whitesquarebracketleft", "whitesquarebracketright")
+# lettre à cédille soudée → lettre de base (Luciole n'a pas de composites)
+CEDILLAS = {"ccedilla": "c", "Ccedilla": "C", "scedilla": "s", "Scedilla": "S"}
 QUOTE_TAPER = 0.6         # largeur du bas d'un guillemet droit (× largeur du haut = fût)
 RING_STROKE = 1.0         # épaisseur visée des anneaux, en fraction du fût
 BAR_EMBOLDEN = 0.125     # épaississement de la barre oblique (× fût : 14 en Regular)
@@ -170,3 +172,30 @@ def raise_brackets(font, cap):
         glyph = font[name]
         _, y0, _, y1 = glyph.boundingBox()
         glyph.transform(psMat.translate(0, round(cap / 2 - (y0 + y1) / 2)))
+
+
+CEDILLA_NECK = 50     # hauteur du col de la cédille sous la base, seule partie étirée
+
+
+def lengthen_cedillas(font, depth):
+    """Ç ç Ş ş : la cédille de Luciole, soudée au bas de la panse, est courte
+    (−179) et presque horizontale ; en petite taille elle se confond avec la
+    lettre. Elle reste soudée : son crochet (sous le col) est descendu tel
+    quel jusqu'à depth, et seul le col, sur CEDILLA_NECK sous le bas de la
+    base (c, C, s, S), s'allonge d'autant. Le point d'attache et l'épaisseur
+    du crochet ne changent pas."""
+    for name, base in CEDILLAS.items():
+        glyph = font[name]
+        _, bottom, _, _ = font[base].boundingBox()
+        _, low, _, _ = glyph.boundingBox()
+        neck = bottom - CEDILLA_NECK
+        drop = low - depth
+        layer = glyph.foreground
+        for contour in layer:
+            for p in contour:
+                if p.y < neck:
+                    p.y -= drop
+                elif p.y < bottom:
+                    p.y -= drop * (bottom - p.y) / CEDILLA_NECK
+        glyph.foreground = layer
+        glyph.round()
