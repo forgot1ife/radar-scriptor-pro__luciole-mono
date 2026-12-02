@@ -17,6 +17,10 @@ Ready-to-use fonts are in [`dist/`](dist): `LucioleMono-Regular.ttf`, `-Bold.ttf
 
 Then pick "Luciole Mono" in your terminal or editor. 11 pt (15 px) renders particularly crisply.
 
+## Coverage
+
+Latin script only, with a wide range of accented letters (683 characters). **Greek and Cyrillic are not covered**, as in Luciole: only the Greek letters common in maths and science are included (`α β δ ε θ λ ν π ρ Ω`, plus `µ ∆ ∏ ∑`).
+
 ## License and attribution
 
 Luciole © Laurent Bourcellier & Jonathan Perez – 2019, released under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode) license. The original Luciole files (version 1.001) used by the build scripts are included unmodified in [`sources/luciole/`](sources/luciole).

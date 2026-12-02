@@ -17,6 +17,10 @@ Les polices prêtes à l'emploi sont dans [`dist/`](dist) : `LucioleMono-Regular
 
 Puis choisir « Luciole Mono » dans le terminal ou l'éditeur. 11 pt (15 px) est une taille particulièrement nette.
 
+## Couverture
+
+Écriture latine seulement, avec un large éventail de lettres accentuées (683 caractères). **Le grec et le cyrillique ne sont pas couverts**, comme dans Luciole : seules les lettres grecques courantes en maths et en sciences sont présentes (`α β δ ε θ λ ν π ρ Ω`, ainsi que `µ ∆ ∏ ∑`).
+
 ## Licence et attribution
 
 Luciole © Laurent Bourcellier & Jonathan Perez – 2019, distribuée sous licence [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode.fr). Les fichiers Luciole d'origine (version 1.001), d'où partent les scripts, sont fournis sans modification dans [`sources/luciole/`](sources/luciole).
