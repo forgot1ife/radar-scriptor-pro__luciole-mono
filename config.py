@@ -72,12 +72,19 @@ I_INK = 1.0                      # largeur d'encre de I (× place)
 # comme 1 et O ; on les resserre pour garder les différences de silhouette.
 # Le 0 gras, comprimé puis réépaissi en plein, avait une barre soudée aux
 # parois (zéro bouché à mi-hauteur) : on le réépaissit deux fois moins.
-STYLE_OVERRIDES = {"Bold": {"ZERO_INK": 0.83, "I_INK": 0.8, "ZERO_EMBOLDEN": 0.5}}
+STYLE_OVERRIDES = {"Bold": {"ZERO_INK": 0.83, "I_INK": 0.8, "ZERO_EMBOLDEN": 0.5,
+                            "SIDE_ACCENT": {"dcaron": (0.5, 25, 830)}}}
 GAP_PERCENTILE = 0.75            # espace intérieur pris en compte (formes en coin : w, v)
 VISIBLE_GAP = 17                 # espace blanc encore visible (unités)
 SEPARATION = 25                  # blanc minimal entre deux morceaux d'encre (points, chevrons)
 SIDE_ACCENT_AREA = 0.35          # accent latéral (ď, ŉ) : boîte < 35 % de celle de la lettre
 SIDE_MIN_SCALE = 0.6             # réduction maximale d'un accent latéral
+# ď : (réduction du caron, blanc entre d et caron, haut du caron). Avec le
+# réglage commun (caron × 0,83, blanc 60, haut 905), le d était comprimé à
+# 0,83 (0,71 en gras) et le caron, haut et détaché, se lisait comme d'.
+# Caron réduit, collé à 25, descendu à 830 (39 au-dessus de la hampe) ;
+# en gras × 0,5 (STYLE_OVERRIDES), son caron épais écrasant sinon le d.
+SIDE_ACCENT = {"dcaron": (0.6, 25, 830)}
 KEEP_GAPS = 0.6                  # part des espaces visibles gardés à l'épaississement
                                  # (tests : 0,5 ; sans cela le M gras se bouche)
 
@@ -87,3 +94,5 @@ SLANT = 15                       # degrés, comme Luciole Italic
 SLANT_Y0 = 385                   # hauteur fixe de l'inclinaison (n : 90 → −13 dans Luciole)
 
 globals().update(STYLE_OVERRIDES.get(STYLE, {}))   # en dernier
+if os.environ.get("LUCIOLE_DCARON"):                # essais : "échelle,blanc,haut"
+    SIDE_ACCENT = {"dcaron": tuple(float(v) for v in os.environ["LUCIOLE_DCARON"].split(","))}

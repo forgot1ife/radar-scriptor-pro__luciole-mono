@@ -99,6 +99,6 @@ def test_accented_body_as_heavy_as_base(font, source, ch, base):
     toute la lettre (en gras, Ã avait des fûts de 100 contre 250 pour A)."""
     want = _body_stem(source, ch) / _body_stem(source, base)
     got = _body_stem(font, ch) / _body_stem(font, base)
-    # 0,8 : dans ď, le caron posé à droite prend de la place, le d est plus
-    # compressé que d seul (0,82 en gras)
+    # 0,8 : ş (cédille soudée) mesure 0,83 en Regular ; ď, autrefois à 0,82
+    # en gras, est à 0,99 / 0,97 depuis le caron réduit et descendu
     assert got >= 0.8 * want, (got, want)

@@ -58,6 +58,10 @@ def fit_wide(glyph, room=None, embolden=None):
     else:
         marks, sides = _split_parts(glyph)
         ks = max(config.SIDE_MIN_SCALE, min(1.0, room / width))
+        forced = config.SIDE_ACCENT.get(glyph.glyphname)
+        if forced:
+            ks = forced[0]
+            sides = [(c, b, r, forced[1] / ks) for c, b, r, _ in sides]
         body_room = room
         for contours, box, right, gap in sides:
             pivot = box[0] if right else box[2]
@@ -76,8 +80,10 @@ def fit_wide(glyph, room=None, embolden=None):
             sx1 = max(c.boundingBox()[2] for c in contours)
             sep = max(config.SEPARATION, ks * gap)
             dx = (x1 + sep - sx0) if right else (x0 - sep - sx1)
+            dy = forced[2] - max(c.boundingBox()[3] for c in contours) \
+                if forced and len(forced) > 2 else 0
             for c in contours:
-                c.transform(psMat.translate(dx, 0))
+                c.transform(psMat.translate(dx, dy))
                 layer += c
         glyph.foreground = layer
         rest = ink_width(glyph)
