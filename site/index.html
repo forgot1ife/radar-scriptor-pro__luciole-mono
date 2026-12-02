@@ -17,11 +17,14 @@
 <header>
   <h1>Luciole Mono<span class="caret" aria-hidden="true"></span></h1>
   <p class="lede">Luciole, the typeface designed for visually impaired readers, redrawn on a fixed grid for your terminal and your code.</p>
+  <p class="credit">Luciole is by Laurent Bourcellier and Jonathan Perez, at the CTRDV: <a href="https://typographies.fr">typographies.fr</a></p>
 </header>
 
 <main>
-  <section class="terminal" aria-label="Try Luciole Mono">
+  <section class="terminal" data-theme="luciole" aria-label="Try Luciole Mono">
     <div class="controls">
+      <label for="sample">Example <select id="sample"><option value="shell">Shell session</option><option value="git">Git</option><option value="python">Python</option><option value="rust">Rust + cargo error</option><option value="js">TypeScript</option><option value="log">Server log</option><option value="own">Your text</option></select></label>
+      <label for="theme">Theme <select id="theme"><option value="luciole">Luciole</option><option value="xterm">Classic white on black (xterm)</option><option value="light">Light (GNOME)</option><option value="solarized">Solarized dark</option><option value="gruvbox">Gruvbox dark</option><option value="dracula">Dracula</option></select></label>
       <label for="size">Size <input id="size" type="range" min="11" max="32" value="15"></label>
       <output id="size-out" for="size"></output>
       <div class="styles" role="group" aria-label="Style">
@@ -31,13 +34,15 @@
         <button type="button" aria-pressed="false" data-weight="700" data-style="italic">Bold italic</button>
       </div>
     </div>
-    <textarea class="screen" spellcheck="false" aria-label="Sample text, editable">def average(values: list[float]) -> float:
+    <pre class="sample" tabindex="0" role="region" aria-label="Example output, coloured as in a terminal"></pre>
+    <textarea class="screen" hidden spellcheck="false" aria-label="Sample text, editable">def average(values: list[float]) -> float:
     if not values:  # empty list → 0
         return 0.0
     return sum(values) / len(values)  # {i}[l]1|0O
 
 Il1| O0o '`" ;:., « Ça marche ! »</textarea>
-    <p class="hint">Type your own text. 11 pt (15 px) is a particularly crisp size.</p>
+    <p class="hint">Pick an example and a theme close to your own terminal, or choose “Your text” to type. 11 pt (15 px) is a particularly crisp size.</p>
+    <p class="visually-hidden" aria-live="polite" id="demo-status"></p>
   </section>
 
   <h2>Characters that must not be confused</h2>
@@ -53,7 +58,7 @@ Il1| O0o '`" ;:., « Ça marche ! »</textarea>
   <p>Luciole is my everyday interface font, and it had no monospaced version: my terminal and code editor were the only places where it was missing. Luciole Mono brings the same letterforms there, with every character on a fixed grid.</p>
   <p>Atkinson Hyperlegible Mono already exists and is excellent. Luciole Mono is for people who prefer Luciole's letterforms, or who already use Luciole elsewhere and want the same shapes in code. Like Luciole, it covers a wide range of accented Latin letters (683 characters), which matters when writing French or other European languages. Greek and Cyrillic are not covered: only the Greek letters common in maths and science are included.</p>
   <figure>
-    <img src="img/compare.png" width="1200" height="366" alt="The same line of code in Luciole Mono, Atkinson Hyperlegible Mono and DejaVu Sans Mono at 15 pixels. Luciole Mono is larger and darker; its I, l and 1 have clearly different shapes.">
+    <img src="img/compare.png" width="1202" height="340" alt="The same line of code in Luciole Mono, Atkinson Hyperlegible Mono and DejaVu Sans Mono at 15 pixels. Luciole Mono is larger; its I, l and 1 have clearly different shapes.">
     <figcaption>The same line of code at 15 px (11 pt), as rendered on a Linux desktop, enlarged twice.</figcaption>
   </figure>
 
@@ -87,6 +92,7 @@ Il1| O0o '`" ;:., « Ça marche ! »</textarea>
 </footer>
 
 </div>
+<script src="samples.js"></script>
 <script src="demo.js"></script>
 </body>
 </html>

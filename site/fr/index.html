@@ -17,11 +17,14 @@
 <header>
   <h1>Luciole Mono<span class="caret" aria-hidden="true"></span></h1>
   <p class="lede">Luciole, la police conçue pour les personnes malvoyantes, redessinée sur une grille fixe pour votre terminal et votre code.</p>
+  <p class="credit">Luciole est l'œuvre de Laurent Bourcellier et Jonathan Perez, au CTRDV&nbsp;: <a href="https://typographies.fr">typographies.fr</a></p>
 </header>
 
 <main>
-  <section class="terminal" aria-label="Essayer Luciole Mono">
+  <section class="terminal" data-theme="luciole" aria-label="Essayer Luciole Mono">
     <div class="controls">
+      <label for="sample">Exemple <select id="sample"><option value="shell">Session shell</option><option value="git">Git</option><option value="python">Python</option><option value="rust">Rust + erreur cargo</option><option value="js">TypeScript</option><option value="log">Journal de serveur</option><option value="own">Votre texte</option></select></label>
+      <label for="theme">Thème <select id="theme"><option value="luciole">Luciole</option><option value="xterm">Blanc sur noir classique (xterm)</option><option value="light">Clair (GNOME)</option><option value="solarized">Solarized sombre</option><option value="gruvbox">Gruvbox sombre</option><option value="dracula">Dracula</option></select></label>
       <label for="size">Taille <input id="size" type="range" min="11" max="32" value="15"></label>
       <output id="size-out" for="size"></output>
       <div class="styles" role="group" aria-label="Style">
@@ -31,13 +34,15 @@
         <button type="button" aria-pressed="false" data-weight="700" data-style="italic">Gras italique</button>
       </div>
     </div>
-    <textarea class="screen" spellcheck="false" aria-label="Texte d'exemple, modifiable">def moyenne(valeurs: list[float]) -> float:
+    <pre class="sample" tabindex="0" role="region" aria-label="Exemple de sortie, colorée comme dans un terminal"></pre>
+    <textarea class="screen" hidden spellcheck="false" aria-label="Texte d'exemple, modifiable">def moyenne(valeurs: list[float]) -> float:
     if not valeurs:  # liste vide → 0
         return 0.0
     return sum(valeurs) / len(valeurs)  # {i}[l]1|0O
 
 Il1| O0o '`"&nbsp;;:., «&nbsp;Ça marche&nbsp;!&nbsp;» Où êtes-vous&nbsp;?</textarea>
-    <p class="hint">Tapez votre propre texte. 11 pt (15 px) est une taille particulièrement nette.</p>
+    <p class="hint">Choisissez un exemple et un thème proches de votre terminal, ou « Votre texte » pour taper. 11 pt (15 px) est une taille particulièrement nette.</p>
+    <p class="visually-hidden" aria-live="polite" id="demo-status"></p>
   </section>
 
   <h2>Des caractères qu'on ne confond pas</h2>
@@ -53,7 +58,7 @@ Il1| O0o '`"&nbsp;;:., «&nbsp;Ça marche&nbsp;!&nbsp;» Où êtes-vous&nbsp;?</
   <p>Luciole est ma police d'interface au quotidien, et elle n'existait pas à chasse fixe&nbsp;: le terminal et l'éditeur de code étaient les seuls endroits où elle me manquait. Luciole Mono y apporte les mêmes formes de lettres, chaque caractère sur une grille fixe.</p>
   <p>Atkinson Hyperlegible Mono existe déjà et elle est excellente. Luciole Mono s'adresse à qui préfère les formes de Luciole, ou l'utilise déjà ailleurs et veut les retrouver dans le code. Comme Luciole, elle couvre un large éventail de lettres latines accentuées (683 caractères), ce qui compte pour écrire en français ou dans d'autres langues européennes. Le grec et le cyrillique ne sont pas couverts&nbsp;: seules les lettres grecques courantes en maths et en sciences sont présentes.</p>
   <figure>
-    <img src="../img/compare.png" width="1200" height="366" alt="La même ligne de code en Luciole Mono, Atkinson Hyperlegible Mono et DejaVu Sans Mono à 15 pixels. Luciole Mono est plus grande et plus noire ; ses I, l et 1 ont des formes nettement différentes.">
+    <img src="../img/compare.png" width="1202" height="340" alt="La même ligne de code en Luciole Mono, Atkinson Hyperlegible Mono et DejaVu Sans Mono à 15 pixels. Luciole Mono est plus grande ; ses I, l et 1 ont des formes nettement différentes.">
     <figcaption>La même ligne de code à 15 px (11 pt), rendue comme sur un bureau Linux, agrandie deux fois.</figcaption>
   </figure>
 
@@ -87,6 +92,7 @@ Il1| O0o '`"&nbsp;;:., «&nbsp;Ça marche&nbsp;!&nbsp;» Où êtes-vous&nbsp;?</
 </footer>
 
 </div>
+<script src="../samples.js"></script>
 <script src="../demo.js"></script>
 </body>
 </html>

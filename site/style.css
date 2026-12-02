@@ -15,8 +15,6 @@
   --muted: #3f5573;          /* 7,4:1 sur --page */
   --rule: #c3d0e0;
   --firefly: #ffc93c;
-  --screen: #10233f;
-  --screen-ink: #eef3f8;
   --measure: 68ch;
 }
 
@@ -52,41 +50,106 @@ h1 {
   margin: 2.5rem 0 0.75rem;
   letter-spacing: 0;
 }
-.lede { font-size: 1.375rem; line-height: 1.45; max-width: 34ch; margin: 0 0 2.5rem; }
+.lede { font-size: 1.375rem; line-height: 1.45; max-width: 34ch; margin: 0 0 0.75rem; }
+.credit { font-size: 1.0625rem; color: var(--muted); margin: 0 0 2.5rem; }
+.credit a { color: var(--ink); font-weight: 700; }
 
 h2 { font: 700 1.625rem/1.25 "Luciole", sans-serif; margin: 3.5rem 0 1rem; }
 p, ol, ul { max-width: var(--measure); }
 
-/* Le terminal : l'élément marquant de la page */
+/* Le terminal : l'élément marquant de la page. Chaque thème est une palette
+   de terminal : fond, encre, curseur, sélection et les 16 couleurs ANSI
+   (--c0 … --c15), que les exemples utilisent par rôle (.c1 = rouge…). */
+.terminal[data-theme="luciole"] {
+  color-scheme: dark;
+  --bg: #10233f; --fg: #eef3f8; --cursor: #ffc93c; --selection: #ffc93c; --selection-ink: #10233f;
+  --c0: #0b1a30; --c1: #ff8a80; --c2: #8fdc8f; --c3: #ffc93c; --c4: #8cb8ff; --c5: #e0a3ff; --c6: #7fdbe0; --c7: #c9d6e6;
+  --c8: #8ea2bf; --c9: #ffaaa3; --c10: #b2f0b2; --c11: #ffe08a; --c12: #b3d0ff; --c13: #eec4ff; --c14: #a8eef0; --c15: #ffffff;
+}
+.terminal[data-theme="xterm"] {          /* xterm, réglages d'origine, blanc sur noir */
+  color-scheme: dark;
+  --bg: #000000; --fg: #ffffff; --cursor: #ffffff; --selection: #ffffff; --selection-ink: #000000;
+  --c0: #000000; --c1: #cd0000; --c2: #00cd00; --c3: #cdcd00; --c4: #0000ee; --c5: #cd00cd; --c6: #00cdcd; --c7: #e5e5e5;
+  --c8: #7f7f7f; --c9: #ff0000; --c10: #00ff00; --c11: #ffff00; --c12: #5c5cff; --c13: #ff00ff; --c14: #00ffff; --c15: #ffffff;
+}
+.terminal[data-theme="light"] {          /* palette GNOME de GNOME Terminal / Ptyxis, fond blanc */
+  color-scheme: light;
+  --bg: #ffffff; --fg: #171421; --cursor: #171421; --selection: #c0d8f6; --selection-ink: #171421;
+  --c0: #171421; --c1: #c01c28; --c2: #26a269; --c3: #a2734c; --c4: #12488b; --c5: #a347ba; --c6: #2aa1b3; --c7: #d0cfcc;
+  --c8: #5e5c64; --c9: #f66151; --c10: #33d17a; --c11: #e9ad0c; --c12: #2a7bde; --c13: #c061cb; --c14: #33c7de; --c15: #ffffff;
+}
+.terminal[data-theme="solarized"] {      /* Solarized dark (Ethan Schoonover) */
+  color-scheme: dark;
+  --bg: #002b36; --fg: #839496; --cursor: #93a1a1; --selection: #073642; --selection-ink: #93a1a1;
+  --c0: #073642; --c1: #dc322f; --c2: #859900; --c3: #b58900; --c4: #268bd2; --c5: #d33682; --c6: #2aa198; --c7: #eee8d5;
+  --c8: #002b36; --c9: #cb4b16; --c10: #586e75; --c11: #657b83; --c12: #839496; --c13: #6c71c4; --c14: #93a1a1; --c15: #fdf6e3;
+}
+.terminal[data-theme="gruvbox"] {        /* Gruvbox dark (Pavel Pertsev) */
+  color-scheme: dark;
+  --bg: #282828; --fg: #ebdbb2; --cursor: #ebdbb2; --selection: #504945; --selection-ink: #ebdbb2;
+  --c0: #282828; --c1: #cc241d; --c2: #98971a; --c3: #d79921; --c4: #458588; --c5: #b16286; --c6: #689d6a; --c7: #a89984;
+  --c8: #928374; --c9: #fb4934; --c10: #b8bb26; --c11: #fabd2f; --c12: #83a598; --c13: #d3869b; --c14: #8ec07c; --c15: #ebdbb2;
+}
+.terminal[data-theme="dracula"] {        /* Dracula (draculatheme.com) */
+  color-scheme: dark;
+  --bg: #282a36; --fg: #f8f8f2; --cursor: #f8f8f2; --selection: #44475a; --selection-ink: #f8f8f2;
+  --c0: #21222c; --c1: #ff5555; --c2: #50fa7b; --c3: #f1fa8c; --c4: #bd93f9; --c5: #ff79c6; --c6: #8be9fd; --c7: #f8f8f2;
+  --c8: #6272a4; --c9: #ff6e6e; --c10: #69ff94; --c11: #ffffa5; --c12: #d6acff; --c13: #ff92df; --c14: #a4ffff; --c15: #ffffff;
+}
+
 .terminal {
-  background: var(--screen);
-  color: var(--screen-ink);
+  background: var(--bg);
+  color: var(--fg);
   border-radius: 10px;
   padding: 1rem 1.25rem 1.25rem;
+  --muted-fg: color-mix(in srgb, var(--fg) 72%, var(--bg));
 }
+.terminal ::selection { background: var(--selection); color: var(--selection-ink); }
 .controls {
   display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center;
   font-size: 1rem; margin-bottom: 0.75rem;
 }
-.controls label { display: inline-flex; align-items: center; gap: 0.5rem; }
-.controls input[type="range"] { accent-color: var(--firefly); width: 9rem; }
-.styles { display: inline-flex; gap: 0.25rem; }
+.controls label { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
+.controls input[type="range"] { accent-color: var(--cursor); width: 9rem; }
+.controls select {
+  font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--muted-fg); border-radius: 6px; padding: 0.1rem 0.3rem;
+  min-width: 0; max-width: 100%;
+}
+.styles { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
 .styles button {
-  font: inherit; color: var(--screen-ink); background: transparent;
-  border: 1px solid #4a6286; border-radius: 6px; padding: 0.15rem 0.6rem; cursor: pointer;
+  font: inherit; color: var(--fg); background: transparent;
+  border: 1px solid var(--muted-fg); border-radius: 6px; padding: 0.15rem 0.6rem; cursor: pointer;
 }
-.styles button[aria-pressed="true"] { background: var(--screen-ink); color: var(--screen); border-color: var(--screen-ink); }
-.styles button:focus-visible { outline-color: var(--screen-ink); }
+.styles button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.terminal :focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; box-shadow: 0 0 0 5px var(--cursor); }
 
-.screen {
-  display: block; width: 100%; min-height: 11.5em; resize: vertical;
-  background: transparent; color: var(--screen-ink); border: 0;
+.screen, .sample {
+  display: block; width: 100%; height: calc(14 * 1.45em + 2px); margin: 0;
+  background: transparent; color: var(--fg); border: 0; padding: 0;
   font: 400 15px/1.45 "Luciole Mono", monospace;
-  caret-color: var(--firefly);
-  tab-size: 4; white-space: pre; overflow-x: auto;
+  tab-size: 4; white-space: pre; overflow: auto;
 }
-.screen:focus-visible { outline: 2px solid var(--firefly); outline-offset: 6px; box-shadow: none; }
-.hint { font-size: 0.95rem; color: #b9c8dc; margin: 0.6rem 0 0; }
+.screen { caret-color: var(--cursor); resize: none; }
+.screen:focus-visible, .sample:focus-visible { outline: 2px solid var(--cursor); outline-offset: 6px; box-shadow: none; }
+.sample .b { font-weight: 700; }
+.c0 { color: var(--c0); } .c1 { color: var(--c1); } .c2 { color: var(--c2); } .c3 { color: var(--c3); }
+.c4 { color: var(--c4); } .c5 { color: var(--c5); } .c6 { color: var(--c6); } .c7 { color: var(--c7); }
+.c8 { color: var(--c8); } .c9 { color: var(--c9); } .c10 { color: var(--c10); } .c11 { color: var(--c11); }
+.c12 { color: var(--c12); } .c13 { color: var(--c13); } .c14 { color: var(--c14); } .c15 { color: var(--c15); }
+/* xterm affiche par défaut le gras des couleurs 0–7 avec leur version vive
+   8–15 (ressource boldColors) : l'invite et les dossiers de ls, en bleu gras,
+   y sont en bleu vif. */
+.terminal[data-theme="xterm"] .b.c0 { color: var(--c8); }
+.terminal[data-theme="xterm"] .b.c1 { color: var(--c9); }
+.terminal[data-theme="xterm"] .b.c2 { color: var(--c10); }
+.terminal[data-theme="xterm"] .b.c3 { color: var(--c11); }
+.terminal[data-theme="xterm"] .b.c4 { color: var(--c12); }
+.terminal[data-theme="xterm"] .b.c5 { color: var(--c13); }
+.terminal[data-theme="xterm"] .b.c6 { color: var(--c14); }
+.terminal[data-theme="xterm"] .b.c7 { color: var(--c15); }
+.hint { font-size: 0.95rem; color: var(--muted-fg); margin: 0.6rem 0 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Caractères à ne pas confondre : grands, côte à côte */
 .pairs {
@@ -134,3 +197,4 @@ footer p { margin: 0.3rem 0; }
   .files a { font-size: 1rem; }
   .lede { font-size: 1.2rem; }
 }
+.screen[hidden], .sample[hidden] { display: none; }
