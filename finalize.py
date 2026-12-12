@@ -19,15 +19,17 @@ def set_names(font):
     license_text = name.getDebugName(13) or ""
     full = f"{config.FAMILY} {config.STYLE}"
     values = {
-        1: config.FAMILY, 2: config.STYLE, 3: f"{full};{config.PS_NAME}",
-        4: full, 6: config.PS_NAME, 16: config.FAMILY, 17: config.STYLE,
-        13: f"{license_text}\n\n{MODIFIED}",
+        1: config.FAMILY, 2: config.STYLE, 3: f"{config.VERSION};{full};{config.PS_NAME}",
+        4: full, 5: f"Version {config.VERSION}", 6: config.PS_NAME, 16: config.FAMILY,
+        17: config.STYLE, 13: f"{license_text}\n\n{MODIFIED}",
     }
     # 18 (nom complet Mac) disait encore « Luciole Regular »
     name.names = [r for r in name.names if r.nameID not in values and r.nameID != 18]
     for name_id, value in values.items():
         name.setName(value, name_id, 3, 1, 0x409)
         name.setName(value, name_id, 1, 0, 0)
+    # Version de Luciole Mono, et non celle de Luciole (1.001).
+    font["head"].fontRevision = float(config.VERSION)
 
 
 def drop_features(font, table_tag, tags):

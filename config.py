@@ -27,6 +27,9 @@ CELL = 620
 NEAR_TOLERANCE = 0.10
 MARGIN = 30                      # approche minimale des glyphes compressés
 FAMILY = "Luciole Mono"
+# Version de Luciole Mono (nom 5, identifiant unique, head.fontRevision) : la sienne, et non celle
+# de Luciole (1.001), recopiée jusqu'ici. Une release GitHub v<X.Y.Z> correspond à « X.YZ0 ».
+VERSION = "1.000"
 PS_NAME = f"LucioleMono-{STYLE}"
 ZERO_WIDTH = ("NULL", ".null")
 # Redessinés en coordonnées de cellule par lib/narrow.py (pas de recentrage).

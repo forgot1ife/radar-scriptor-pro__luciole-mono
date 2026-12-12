@@ -34,6 +34,15 @@ def test_names(font):
     assert "Luciole Mono" in n.getDebugName(13)
 
 
+def test_version(font):
+    """Version propre à Luciole Mono (et non celle de Luciole, 1.001), dans le nom 5, l'identifiant
+    unique (nom 3) et head.fontRevision."""
+    n = font["name"]
+    assert n.getDebugName(5) == f"Version {config.VERSION}"
+    assert n.getDebugName(3).startswith(f"{config.VERSION};")
+    assert abs(font["head"].fontRevision - float(config.VERSION)) < 1e-6
+
+
 def _features(font, table):
     if table not in font:
         return set()

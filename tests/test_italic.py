@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 from fontTools.ttLib import TTFont
 
+import config
+
 DIST = Path(__file__).resolve().parent.parent / "dist"
 ANGLE = 15
 Y0 = 385          # Luciole : le n droit commence à 90, l'italique à −13
@@ -77,4 +79,8 @@ def test_names(pair):
     assert n.getDebugName(2) == n.getDebugName(17) == style
     assert n.getDebugName(4) == f"Luciole Mono {style}"
     assert n.getDebugName(6) == f"LucioleMono-{ps}"
+    # Version héritée du droit, identifiant unique propre à l'italique.
+    assert n.getDebugName(5) == f"Version {config.VERSION}"
+    assert n.getDebugName(3) == f"{config.VERSION};Luciole Mono {style};LucioleMono-{ps}"
+    assert abs(ital["head"].fontRevision - float(config.VERSION)) < 1e-6
     assert "Bourcellier" in n.getDebugName(13)

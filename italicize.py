@@ -44,7 +44,7 @@ def set_italic_metadata(font, angle):
 def set_italic_names(font, ps_name, style):
     name = font["name"]
     full = f"{config.FAMILY} {style}"
-    values = {2: style, 3: f"{full};{ps_name}", 4: full, 6: ps_name, 17: style}
+    values = {2: style, 3: f"{config.VERSION};{full};{ps_name}", 4: full, 6: ps_name, 17: style}
     name.names = [r for r in name.names if r.nameID not in values]
     for name_id, value in values.items():
         name.setName(value, name_id, 3, 1, 0x409)
